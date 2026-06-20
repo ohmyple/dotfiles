@@ -1,0 +1,28 @@
+# macOS misc
+.DS_Store
+
+# Secrets / environment files
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.crt
+
+# SSH keys - do not commit private keys
+.ssh/id_*
+.ssh/*.pem
+.ssh/known_hosts
+.ssh/known_hosts.old
+
+# Local overrides
+*.local
+*.local.*
+
+# Editor/temp files
+*.bak
+*.tmp
+*.log
+*.swp
+*~
+
