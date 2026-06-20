@@ -1,0 +1,9 @@
+# theme = Catppuccin Mocha
+theme = Snazzy Soft
+font-family = JetBrainsMono Nerd Font Mono
+
+# Pane shadow when not main
+unfocused-split-opacity = .85
+
+# Open new tab at the end
+window-new-tab-position = end
