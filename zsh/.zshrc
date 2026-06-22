@@ -1,18 +1,11 @@
-# Homebrew
-if [[ -x /opt/homebrew/bin/brew ]]; then
-  eval "$(/opt/homebrew/bin/brew shellenv)"
-fi
-
-# Should be safe to remove
-# unset ZSH ZSH_CUSTOM
-
 # Path
 typeset -U path PATH
 path=(
   "$HOME/bin"
   "$HOME/.local/bin"
-  "$HOME/.bun/bin"
   "$HOME/go/bin"
+  "$HOME/.cargo/bin"
+  "$HOME/.bun/bin"
   $path
 )
 export PATH
@@ -20,7 +13,6 @@ export PATH
 # ls colors
 export LSCOLORS="Gxfxcxdxbxegedabagacad"
 alias ls='ls -G'
-alias lsa='ls -lah'
 alias l='ls -lah'
 alias ll='ls -lh'
 alias la='ls -lAh'
@@ -35,12 +27,14 @@ setopt hist_ignore_dups
 setopt hist_ignore_space
 setopt hist_reduce_blanks
 setopt inc_append_history
+setopt hist_verify
 unsetopt share_history
 
 # Completion
 ZSH_CACHE_DIR="${XDG_CACHE_HOME:-$HOME/.cache}/zsh"
 [[ -d "$ZSH_CACHE_DIR" ]] || mkdir -p "$ZSH_CACHE_DIR"
 
+typeset -U fpath
 if [[ -d /opt/homebrew/share/zsh/site-functions ]]; then
   fpath=(/opt/homebrew/share/zsh/site-functions $fpath)
 fi
@@ -101,8 +95,40 @@ function git_current_branch() {
     command git rev-parse --short HEAD 2>/dev/null
 }
 
+alias g='git'
+alias gs='git status --short --branch'
+alias ga='git add'
+alias gaa='git add --all'
+alias gd='git diff'
+alias gds='git diff --staged'
+alias gc='git commit'
+alias gca='git commit --amend'
+alias gl='git log --oneline --graph --decorate --all'
+alias gf='git fetch --all --prune'
+alias gp='git push'
+alias gpf='git push --force-with-lease'
+alias gr='git restore'
+alias grs='git restore --staged'
+alias gsw='git switch'
+alias gswc='git switch -c'
+alias gb='git branch'
+alias gba='git branch --all'
+alias gcb='git_current_branch'
+
+function gmain() {
+  local branch
+  branch=$(git_main_branch) || return
+  command git switch "$branch"
+}
+
+function gdev() {
+  local branch
+  branch=$(git_develop_branch) || return
+  command git switch "$branch"
+}
+
 # Tmux shortcuts
-alias ta="tmux attach || tmux new"
+alias ta='tmux attach-session || tmux new-session'
 
 # Tools
 if (( $+commands[zoxide] )); then
